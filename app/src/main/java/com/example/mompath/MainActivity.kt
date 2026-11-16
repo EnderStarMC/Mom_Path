@@ -1,0 +1,82 @@
+package com.example.mompath
+
+import android.os.Bundle
+import android.view.Menu
+import android.view.MenuItem
+import android.widget.Toast
+import androidx.activity.ComponentActivity
+import androidx.activity.OnBackPressedCallback
+import androidx.appcompat.app.AppCompatActivity
+import androidx.fragment.app.FragmentContainerView
+import androidx.fragment.app.FragmentManager
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
+import com.example.mompath.adapter.Testyadaptor
+import com.example.mompath.model.ExItem
+import com.example.mompath.utils.pathlis
+import java.io.File
+
+class MainActivity : AppCompatActivity() {
+    lateinit var fragview: FragmentContainerView
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.mainactivity)
+        val datafile= File(filesDir,"pathlist.txt")
+        if (datafile.exists()){
+            val data=datafile.readLines()
+            for (i in data.indices){
+                pathlis.addpath(data[i].split(",")[0],data[i].split(",")[1])
+            }
+        }else{
+            datafile.createNewFile()
+
+        }
+        val bar=findViewById<androidx.appcompat.widget.Toolbar>(R.id.toolbar1)
+        setSupportActionBar(bar)
+        fragview=findViewById(R.id.fragmentContainerView)
+        supportFragmentManager.beginTransaction().replace(R.id.fragmentContainerView,pathlist()).commit()
+        onBackPressedDispatcher.addCallback(this,object: OnBackPressedCallback(true){
+            override fun handleOnBackPressed() {
+                if (supportFragmentManager.backStackEntryCount>0){
+                    supportFragmentManager.popBackStack(supportFragmentManager.getBackStackEntryAt(0).id,
+                        FragmentManager.POP_BACK_STACK_INCLUSIVE)
+                }else{
+                    finish()
+                }
+            }
+        })
+    }
+
+    override fun onCreateOptionsMenu(menu: Menu?): Boolean {
+        menuInflater.inflate(R.menu.features1,menu)
+        return true
+    }
+
+    override fun onOptionsItemSelected(item: MenuItem): Boolean {
+        when(item.itemId){
+            R.id.addpath -> {
+                Toast.makeText(this,"addpath clicked",Toast.LENGTH_SHORT).show()
+                supportFragmentManager.beginTransaction().replace(R.id.fragmentContainerView,AddPathFrag()).addToBackStack(null).commit()
+                return true
+            }
+            R.id.combinepath -> {
+                Toast.makeText(this,"combinepath clicked",Toast.LENGTH_SHORT).show()
+                supportFragmentManager.beginTransaction().replace(R.id.fragmentContainerView,combinepath()).addToBackStack(null).commit()
+                return true
+            }
+            else -> return super.onOptionsItemSelected(item)
+        }
+    }
+
+    fun clicked(position: Int):Unit {
+        Toast.makeText(this,"${position+1} clicked",Toast.LENGTH_SHORT).show()
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        val datafile= File(filesDir,"pathlist.txt")
+        for (i in pathlis.lis.indices){
+            datafile.writeText(pathlis.lis[i].name+","+pathlis.lis[i].uri.toString()+"\n")
+        }
+    }
+}
