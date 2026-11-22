@@ -46,12 +46,13 @@ class AddPathFrag : Fragment() {
             context?.contentResolver?.openInputStream(uri)?.use{
                 inputstream->
                 var dat=context?.contentResolver?.getType(uri)
-                outfile= File(context?.filesDir,"path"+(pathlis.lis.size+1).toString()+dat?.removePrefix("audio/"))
+                outfile= File(context?.filesDir,"path"+(pathlis.lis().size+1).toString()+dat?.removePrefix("audio/"))
                 outfile?.outputStream()?.use{
                     outputstream->
                     inputstream.copyTo(outputstream)
                     outfile?.let{
                         pathlis.addpath(it.name,it.path)
+                        Toast.makeText(context,"here",Toast.LENGTH_SHORT).show()
                     }
                 }
             }
@@ -62,7 +63,7 @@ class AddPathFrag : Fragment() {
         if (uri!=null){
             context?.contentResolver?.openInputStream(uri)?.use{
                     _->
-                outfile= File(context?.filesDir,"path"+(pathlis.lis.size+1).toString()+".m4a")
+                outfile= File(context?.filesDir,"path"+(pathlis.lis().size+1).toString()+".m4a")
                 outfile?.outputStream()?.use{
                         outputstream->
                     outfile?.let{

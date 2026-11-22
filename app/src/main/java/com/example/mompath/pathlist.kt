@@ -1,10 +1,19 @@
 package com.example.mompath
 
+import android.media.MediaPlayer
+import android.net.Uri
 import android.os.Bundle
 import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
+import com.example.mompath.adapter.Testyadaptor
+import com.example.mompath.model.ExItem
+import com.example.mompath.utils.Paths
+import com.example.mompath.utils.pathlis
+import androidx.core.net.toUri
 
 // TODO: Rename parameter arguments, choose names that match
 // the fragment initialization parameters, e.g. ARG_ITEM_NUMBER
@@ -20,6 +29,9 @@ class pathlist : Fragment() {
     // TODO: Rename and change types of parameters
     private var param1: String? = null
     private var param2: String? = null
+    lateinit var pathlist2: RecyclerView
+
+    lateinit var mediaplayer: MediaPlayer
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -35,6 +47,39 @@ class pathlist : Fragment() {
     ): View? {
         // Inflate the layout for this fragment
         return inflater.inflate(R.layout.fragment_pathlist, container, false)
+    }
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+        pathlist2=view.findViewById(R.id.scroller)
+        mediaplayer=MediaPlayer()
+        println(pathlis.lis())
+        pathlist2.adapter=Testyadaptor(requireContext(),pathlis.lis().map{ ExItem(it,::player)}.toMutableList())
+        pathlist2.layoutManager= LinearLayoutManager(requireContext())
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        mediaplayer.release()
+    }
+
+    fun player(uri: Uri){
+        mediaplayer.reset()
+        mediaplayer.setDataSource(requireContext(),uri)
+        mediaplayer.prepareAsync()
+        mediaplayer.setOnPreparedListener { it.start() }
+    }
+
+    fun do_nothing(uri: Uri){
+
+    }
+
+    fun makelis():MutableList<ExItem> {
+        val lis= mutableListOf<ExItem>()
+        for (i in 1..10){
+            lis.add(ExItem(Paths("hello$i", "hello$i".toUri()),::do_nothing))
+        }
+        return lis
     }
 
     companion object {

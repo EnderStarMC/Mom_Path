@@ -21,9 +21,11 @@ class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.mainactivity)
+        println(pathlis.lis())
         val datafile= File(filesDir,"pathlist.txt")
         if (datafile.exists()){
             val data=datafile.readLines()
+            pathlis.clear()
             for (i in data.indices){
                 pathlis.addpath(data[i].split(",")[0],data[i].split(",")[1])
             }
@@ -72,11 +74,14 @@ class MainActivity : AppCompatActivity() {
         Toast.makeText(this,"${position+1} clicked",Toast.LENGTH_SHORT).show()
     }
 
-    override fun onDestroy() {
-        super.onDestroy()
-        val datafile= File(filesDir,"pathlist.txt")
-        for (i in pathlis.lis.indices){
-            datafile.writeText(pathlis.lis[i].name+","+pathlis.lis[i].uri.toString()+"\n")
+    override fun onStop() {
+        super.onStop()
+        File(filesDir,"pathlist.txt").outputStream().use{datafile->
+            val actualpathlist=pathlis.lis()
+            for (i in actualpathlist.indices){
+                datafile.write((actualpathlist[i].name+","+actualpathlist[i].uri.toString()+"\n").toByteArray())
+            }
+            println(actualpathlist)
         }
     }
 }

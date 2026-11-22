@@ -20,9 +20,9 @@ class Testyadaptor(context: Context, val items: MutableList<ExItem>): RecyclerVi
     }
 
     override fun onBindViewHolder(holder: viewholder, position: Int) {
-        holder.stuff1.text=items[position].name
+        holder.stuff1.text=items[position].path.name
         holder.stuff2.setOnClickListener{
-            items[position].func(position)
+            items[position].func(items[position].path.uri)
         }
     }
 
@@ -31,7 +31,7 @@ class Testyadaptor(context: Context, val items: MutableList<ExItem>): RecyclerVi
     }
 
     class viewholder(view: View): RecyclerView.ViewHolder(view){
-        val stuff1: TextView=view.findViewById<TextView>(R.id.stuff1)
+        val stuff1: TextView=view.findViewById(R.id.stuff1)
         val stuff2: CardView=view.findViewById(R.id.cardview1)
     }
 }
