@@ -56,9 +56,9 @@ class MainActivity : AppCompatActivity() {
             menuInflater.inflate(R.menu.features1,menu)
         }else{
             if (ispauseed){
-            menuInflater.inflate(R.menu.feature3,menu)
+            menuInflater.inflate(R.menu.features3,menu)
                 }else{
-                menuInflater.inflate(R.menu.feature2,menu)
+                menuInflater.inflate(R.menu.features2,menu)
             }
         }
         return true
@@ -76,12 +76,22 @@ class MainActivity : AppCompatActivity() {
                 supportFragmentManager.beginTransaction().replace(R.id.fragmentContainerView,combinepath()).addToBackStack(null).commit()
                 return true
             }
+            R.id.pause -> {
+                //Toast.makeText(this,"pause clicked",Toast.LENGTH_SHORT).show()
+                ispauseed=true
+                invalidateMenu()
+                fragview.getFragment<pathlist>().mediaplayer.pause()
+                return true
+            }
+            R.id.play -> {
+                //Toast.makeText(this,"play clicked",Toast.LENGTH_SHORT).show()
+                ispauseed=false
+                invalidateMenu()
+                fragview.getFragment<pathlist>().mediaplayer.start()
+                return true
+            }
             else -> return super.onOptionsItemSelected(item)
         }
-    }
-
-    fun clicked(position: Int):Unit {
-        Toast.makeText(this,"${position+1} clicked",Toast.LENGTH_SHORT).show()
     }
 
     override fun onStop() {

@@ -68,6 +68,12 @@ class pathlist : Fragment() {
         mediaplayer.setDataSource(requireContext(),uri)
         mediaplayer.prepareAsync()
         mediaplayer.setOnPreparedListener { it.start() }
+        (activity as MainActivity).playing=true
+        (activity as MainActivity).invalidateMenu()
+        mediaplayer.setOnCompletionListener {
+            (activity as MainActivity).playing=true
+            (activity as MainActivity).invalidateMenu()
+        }
     }
 
     companion object {
