@@ -18,6 +18,8 @@ import java.io.File
 
 class MainActivity : AppCompatActivity() {
     lateinit var fragview: FragmentContainerView
+    var playing=false
+    var ispauseed=false
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.mainactivity)
@@ -50,7 +52,15 @@ class MainActivity : AppCompatActivity() {
     }
 
     override fun onCreateOptionsMenu(menu: Menu?): Boolean {
-        menuInflater.inflate(R.menu.features1,menu)
+        if (!playing){
+            menuInflater.inflate(R.menu.features1,menu)
+        }else{
+            if (ispauseed){
+            menuInflater.inflate(R.menu.feature3,menu)
+                }else{
+                menuInflater.inflate(R.menu.feature2,menu)
+            }
+        }
         return true
     }
 

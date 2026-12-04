@@ -70,18 +70,6 @@ class pathlist : Fragment() {
         mediaplayer.setOnPreparedListener { it.start() }
     }
 
-    fun do_nothing(uri: Uri){
-
-    }
-
-    fun makelis():MutableList<ExItem> {
-        val lis= mutableListOf<ExItem>()
-        for (i in 1..10){
-            lis.add(ExItem(Paths("hello$i", "hello$i".toUri()),::do_nothing))
-        }
-        return lis
-    }
-
     companion object {
         /**
          * Use this factory method to create a new instance of

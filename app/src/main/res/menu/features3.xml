@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item android:id="@+id/play"
+        android:title="@string/play"
+        android:icon="@drawable/playbutton"
+        app:showAsAction="ifRoom"/>
+    <item android:id="@+id/addpath"
+        android:title="hello"
+        app:showAsAction="never"/>
+    <item android:id="@+id/combinepath"
+        android:title="hello" />
+</menu>
