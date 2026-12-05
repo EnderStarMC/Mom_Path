@@ -53,7 +53,6 @@ class pathlist : Fragment() {
         super.onViewCreated(view, savedInstanceState)
         pathlist2=view.findViewById(R.id.scroller)
         mediaplayer=MediaPlayer()
-        println(pathlis.lis())
         pathlist2.adapter=Testyadaptor(requireContext(),pathlis.lis().map{ ExItem(it,::player)}.toMutableList())
         pathlist2.layoutManager= LinearLayoutManager(requireContext())
     }

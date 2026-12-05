@@ -139,18 +139,13 @@ class AddPathFrag : Fragment() {
         savedInstanceState: Bundle?
     ): View? {
         // Inflate the layout for this fragment
-        var view=inflater.inflate(R.layout.fragment_add_path, container, false)
-        if(view!=null){
-            Toast.makeText(context,view.toString()+"first",Toast.LENGTH_SHORT).show()
-        }
-        return view
+        return inflater.inflate(R.layout.fragment_add_path, container, false)
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         addpathbutton=view.findViewById(R.id.addpathbutton)
         addpathbutton.setOnClickListener {
-            Toast.makeText(context,givenauidoper.toString()+givenvideoper.toString(),Toast.LENGTH_SHORT).show()
             if (givenvideoper && givenauidoper) {
                 context?.let { it1 -> AlertDialog.Builder(it1)
                     .setTitle("Video or Audio")

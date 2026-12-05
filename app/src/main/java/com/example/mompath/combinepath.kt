@@ -3,8 +3,18 @@ package com.example.mompath
 import android.os.Bundle
 import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
+import android.view.Menu
+import android.view.MenuInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.CheckBox
+import android.widget.ImageButton
+import android.widget.ImageView
+import android.widget.LinearLayout
+import android.widget.Toast
+import com.example.mompath.utils.Paths
+import com.example.mompath.utils.combilis
+import com.example.mompath.utils.pathlis
 
 // TODO: Rename parameter arguments, choose names that match
 // the fragment initialization parameters, e.g. ARG_ITEM_NUMBER
@@ -21,11 +31,30 @@ class combinepath : Fragment() {
     private var param1: String? = null
     private var param2: String? = null
 
+    lateinit var combipathbutton: ImageButton
+    var combied=mutableListOf<Paths>()
+    var listofpathschecks=mutableListOf<CheckBox>()
+    lateinit var viewlist: LinearLayout
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         arguments?.let {
             param1 = it.getString(ARG_PARAM1)
             param2 = it.getString(ARG_PARAM2)
+        }
+        val lis=pathlis.lis()
+        for (i in lis.indices){
+            var checky= CheckBox(context)
+            checky.text=lis[i].name
+            checky.setOnCheckedChangeListener { _, pressed ->
+                //Toast.makeText(context,"pressed",Toast.LENGTH_SHORT).show()
+                if (pressed){
+                    combied.add(lis[i])
+                } else {
+                    combied.remove(lis[i])
+                }
+            }
+            listofpathschecks.add(checky)
         }
     }
 
@@ -35,6 +64,19 @@ class combinepath : Fragment() {
     ): View? {
         // Inflate the layout for this fragment
         return inflater.inflate(R.layout.fragment_combinepath, container, false)
+    }
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+        combipathbutton=view.findViewById(R.id.button2)
+        viewlist=view.findViewById(R.id.combilist)
+        for (i in listofpathschecks.indices){
+            viewlist.addView(listofpathschecks[i])
+        }
+        combipathbutton.setOnClickListener {
+            combilis.addcombi(combied,"combination"+(combilis.lis().size+1).toString())
+            combied.clear()
+        }
     }
 
     companion object {
