@@ -63,16 +63,20 @@ class pathlist : Fragment() {
         mediaplayer.release()
     }
 
-    fun player(uri: Uri){
+    fun player(uri: Uri,items: MutableList<ExItem>,position: Int){
         mediaplayer.reset()
         mediaplayer.setDataSource(requireContext(),uri)
         mediaplayer.prepareAsync()
         mediaplayer.setOnPreparedListener { it.start() }
         (activity as MainActivity).playing=true
+        (activity as MainActivity).ispauseed=false
         (activity as MainActivity).invalidateMenu()
         mediaplayer.setOnCompletionListener {
-            (activity as MainActivity).playing=true
+            (activity as MainActivity).playing=false
             (activity as MainActivity).invalidateMenu()
+            if (position+1<items.size) {
+                items[position+1].func(items[position+1].path.uri, items, position+1)
+            }
         }
     }
 

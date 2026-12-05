@@ -22,7 +22,7 @@ class Testyadaptor(context: Context, val items: MutableList<ExItem>): RecyclerVi
     override fun onBindViewHolder(holder: viewholder, position: Int) {
         holder.stuff1.text=items[position].path.name
         holder.stuff2.setOnClickListener{
-            items[position].func(items[position].path.uri)
+            items[position].func(items[position].path.uri,items,position)
         }
     }
 
