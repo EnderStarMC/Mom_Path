@@ -9,4 +9,6 @@
     <string name="pause">pause</string>
     <string name="hello">hello</string>
     <string name="play">play</string>
+    <string name="add_path">Add Path</string>
+    <string name="combine_path">Combine Path</string>
 </resources>

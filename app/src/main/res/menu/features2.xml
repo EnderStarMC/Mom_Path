@@ -6,8 +6,8 @@
         android:icon="@drawable/pausebutton"
         app:showAsAction="ifRoom"/>
     <item android:id="@+id/addpath"
-        android:title="hello"
+        android:title="@string/add_path"
         app:showAsAction="never"/>
     <item android:id="@+id/combinepath"
-        android:title="hello" />
+        android:title="@string/combine_path" />
 </menu>
