@@ -13,6 +13,8 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.example.mompath.adapter.Testyadaptor
 import com.example.mompath.model.ExItem
+import com.example.mompath.utils.Combipaths
+import com.example.mompath.utils.Paths
 import com.example.mompath.utils.combilis
 import com.example.mompath.utils.pathlis
 import java.io.File
@@ -24,17 +26,35 @@ class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.mainactivity)
-        println(pathlis.lis())
         val datafile= File(filesDir,"pathlist.txt")
         if (datafile.exists()){
             val data=datafile.readLines()
             pathlis.clear()
             for (i in data.indices){
-                pathlis.addpath(data[i].split(",")[0],data[i].split(",")[1])
+                val lis=data[i].split(",")
+                pathlis.addpath(lis[0],lis[1])
             }
         }else{
             datafile.createNewFile()
-
+            pathlis.clear()
+        }
+        val datafile2= File(filesDir,"combilist.txt")
+        if (datafile2.exists()){
+            val data=datafile2.readLines()
+            combilis.clear()
+            var pathslis=mutableListOf<Paths>()
+            for (i in data.indices){
+                val lis=data[i].split(";")
+                val vals=lis[1].removeSurrounding("[","]").split(",").map{it.trim().toInt()}
+                for (j in vals.indices){
+                    pathslis.add(pathlis.lis()[vals[j]])
+                }
+                combilis.addcombi(pathslis,lis[0])
+                pathslis=mutableListOf()
+            }
+        }else{
+            datafile2.createNewFile()
+            combilis.clear()
         }
         val bar=findViewById<androidx.appcompat.widget.Toolbar>(R.id.toolbar1)
         setSupportActionBar(bar)
@@ -98,11 +118,17 @@ class MainActivity : AppCompatActivity() {
     override fun onStop() {
         super.onStop()
         File(filesDir,"pathlist.txt").outputStream().use{datafile->
-            val actualpathlist=pathlis.lis()
-            for (i in actualpathlist.indices){
-                datafile.write((actualpathlist[i].name+","+actualpathlist[i].uri.toString()+"\n").toByteArray())
+            val lis=pathlis.lis()
+            for (i in lis.indices){
+                datafile.write("${lis[i].name},${lis[i].uri}\n".toByteArray())
             }
-            println(actualpathlist)
+        }
+        File(filesDir,"combilist.txt").outputStream().use{datafile->
+            val lis=combilis.lis()
+            val pathslis=pathlis.lis()
+            for (i in lis.indices){
+                datafile.write("${lis[i].name};${lis[i].combis.map{pathslis.indexOf(it)}}\n".toByteArray())
+            }
         }
     }
 }

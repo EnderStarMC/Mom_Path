@@ -75,7 +75,12 @@ class combinepath : Fragment() {
         }
         combipathbutton.setOnClickListener {
             combilis.addcombi(combied,"combination"+(combilis.lis().size+1).toString())
-            combied.clear()
+            Toast.makeText(context,combilis.lis().toString(),Toast.LENGTH_SHORT).show()
+            combied=mutableListOf()
+            //Toast.makeText(context,combilis.lis().toString(),Toast.LENGTH_SHORT).show()
+            for (i in listofpathschecks.indices){
+                listofpathschecks[i].isChecked=false
+            }
         }
     }
 
