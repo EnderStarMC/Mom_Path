@@ -7,7 +7,8 @@ data class Paths(val name: String, val uri: Uri)
 
 object pathlis{
     private val paths= mutableListOf<Paths>()
-    val lis=paths.toList()
+    fun lis()= paths.toList()
+    fun clear()= paths.clear()
 
     fun addpath(name: String, uri: String){
         paths.add(Paths(name, uri.toUri()))

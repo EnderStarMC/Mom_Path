@@ -46,12 +46,13 @@ class AddPathFrag : Fragment() {
             context?.contentResolver?.openInputStream(uri)?.use{
                 inputstream->
                 var dat=context?.contentResolver?.getType(uri)
-                outfile= File(context?.filesDir,"path"+(pathlis.lis.size+1).toString()+dat?.removePrefix("audio/"))
+                outfile= File(context?.filesDir,"path"+(pathlis.lis().size+1).toString()+dat?.removePrefix("audio/"))
                 outfile?.outputStream()?.use{
                     outputstream->
                     inputstream.copyTo(outputstream)
                     outfile?.let{
                         pathlis.addpath(it.name,it.path)
+                        Toast.makeText(context,"here",Toast.LENGTH_SHORT).show()
                     }
                 }
             }
@@ -62,7 +63,7 @@ class AddPathFrag : Fragment() {
         if (uri!=null){
             context?.contentResolver?.openInputStream(uri)?.use{
                     _->
-                outfile= File(context?.filesDir,"path"+(pathlis.lis.size+1).toString()+".m4a")
+                outfile= File(context?.filesDir,"path"+(pathlis.lis().size+1).toString()+".m4a")
                 outfile?.outputStream()?.use{
                         outputstream->
                     outfile?.let{
@@ -138,18 +139,13 @@ class AddPathFrag : Fragment() {
         savedInstanceState: Bundle?
     ): View? {
         // Inflate the layout for this fragment
-        var view=inflater.inflate(R.layout.fragment_add_path, container, false)
-        if(view!=null){
-            Toast.makeText(context,view.toString()+"first",Toast.LENGTH_SHORT).show()
-        }
-        return view
+        return inflater.inflate(R.layout.fragment_add_path, container, false)
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         addpathbutton=view.findViewById(R.id.addpathbutton)
         addpathbutton.setOnClickListener {
-            Toast.makeText(context,givenauidoper.toString()+givenvideoper.toString(),Toast.LENGTH_SHORT).show()
             if (givenvideoper && givenauidoper) {
                 context?.let { it1 -> AlertDialog.Builder(it1)
                     .setTitle("Video or Audio")
