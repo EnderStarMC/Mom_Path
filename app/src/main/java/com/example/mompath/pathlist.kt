@@ -7,15 +7,12 @@ import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.Toast
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.example.mompath.adapter.Testyadaptor
 import com.example.mompath.model.ExItem
 import com.example.mompath.utils.Paths
 import com.example.mompath.utils.pathlis
-import androidx.core.net.toUri
-import com.example.mompath.utils.Combipaths
 import com.example.mompath.utils.combilis
 
 // TODO: Rename parameter arguments, choose names that match
@@ -56,7 +53,6 @@ class pathlist : Fragment() {
         super.onViewCreated(view, savedInstanceState)
         pathlist2=view.findViewById(R.id.scroller)
         mediaplayer=MediaPlayer()
-        Toast.makeText(context,combilis.lis().map{ExItem(it,::playercombi)}.toString(),Toast.LENGTH_SHORT).show()
         pathlist2.adapter=Testyadaptor(requireContext(),
             (combilis.lis().map{ExItem(it,::playercombi)}+pathlis.lis().map{ ExItem(it,::playerpath)}).toMutableList()
         )

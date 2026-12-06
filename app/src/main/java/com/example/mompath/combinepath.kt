@@ -9,9 +9,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.CheckBox
 import android.widget.ImageButton
-import android.widget.ImageView
 import android.widget.LinearLayout
-import android.widget.Toast
 import com.example.mompath.utils.Paths
 import com.example.mompath.utils.combilis
 import com.example.mompath.utils.pathlis
@@ -75,7 +73,6 @@ class combinepath : Fragment() {
         }
         combipathbutton.setOnClickListener {
             combilis.addcombi(combied,"combination"+(combilis.lis().size+1).toString())
-            Toast.makeText(context,combilis.lis().toString(),Toast.LENGTH_SHORT).show()
             combied=mutableListOf()
             //Toast.makeText(context,combilis.lis().toString(),Toast.LENGTH_SHORT).show()
             for (i in listofpathschecks.indices){

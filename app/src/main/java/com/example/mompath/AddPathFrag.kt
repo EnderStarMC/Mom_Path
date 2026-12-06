@@ -12,15 +12,12 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
-import android.widget.Toast
-import androidx.activity.OnBackPressedCallback
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.RequiresApi
 import androidx.appcompat.app.AlertDialog
 import com.example.mompath.utils.pathlis
 import java.io.File
 import java.nio.ByteBuffer
-import kotlin.toString
 
 class AddPathFrag : Fragment() {
     private var param1: Array<String>? = null
@@ -52,7 +49,6 @@ class AddPathFrag : Fragment() {
                     inputstream.copyTo(outputstream)
                     outfile?.let{
                         pathlis.addpath(it.name,it.path)
-                        Toast.makeText(context,"here",Toast.LENGTH_SHORT).show()
                     }
                 }
             }
@@ -195,16 +191,5 @@ class AddPathFrag : Fragment() {
                 )
             }
         }
-    }
-
-    companion object {
-
-        @JvmStatic
-        fun newInstance(param1: Array<String>) =
-            AddPathFrag().apply {
-                arguments = Bundle().apply {
-                    putStringArray(getString(R.string.addpathfragparam1), param1)
-                }
-            }
     }
 }

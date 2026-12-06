@@ -3,17 +3,10 @@ package com.example.mompath
 import android.os.Bundle
 import android.view.Menu
 import android.view.MenuItem
-import android.widget.Toast
-import androidx.activity.ComponentActivity
 import androidx.activity.OnBackPressedCallback
 import androidx.appcompat.app.AppCompatActivity
 import androidx.fragment.app.FragmentContainerView
 import androidx.fragment.app.FragmentManager
-import androidx.recyclerview.widget.LinearLayoutManager
-import androidx.recyclerview.widget.RecyclerView
-import com.example.mompath.adapter.Testyadaptor
-import com.example.mompath.model.ExItem
-import com.example.mompath.utils.Combipaths
 import com.example.mompath.utils.Paths
 import com.example.mompath.utils.combilis
 import com.example.mompath.utils.pathlis
@@ -88,12 +81,10 @@ class MainActivity : AppCompatActivity() {
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         when(item.itemId){
             R.id.addpath -> {
-                Toast.makeText(this,"addpath clicked",Toast.LENGTH_SHORT).show()
                 supportFragmentManager.beginTransaction().replace(R.id.fragmentContainerView,AddPathFrag()).addToBackStack(null).commit()
                 return true
             }
             R.id.combinepath -> {
-                Toast.makeText(this,"combinepath clicked",Toast.LENGTH_SHORT).show()
                 supportFragmentManager.beginTransaction().replace(R.id.fragmentContainerView,combinepath()).addToBackStack(null).commit()
                 return true
             }
