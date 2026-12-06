@@ -12,6 +12,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
+import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.RequiresApi
 import androidx.appcompat.app.AlertDialog
@@ -184,6 +185,7 @@ class AddPathFrag : Fragment() {
                 }
             }
             else {
+                Toast.makeText(context,"here",Toast.LENGTH_SHORT).show()
                 perlaunchlow.launch(
                     arrayOf(
                         Manifest.permission.READ_EXTERNAL_STORAGE
