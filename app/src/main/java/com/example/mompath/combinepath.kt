@@ -10,6 +10,7 @@ import android.view.ViewGroup
 import android.widget.CheckBox
 import android.widget.ImageButton
 import android.widget.LinearLayout
+import androidx.annotation.GravityInt
 import com.example.mompath.utils.Paths
 import com.example.mompath.utils.combilis
 import com.example.mompath.utils.pathlis
@@ -41,11 +42,14 @@ class combinepath : Fragment() {
             param2 = it.getString(ARG_PARAM2)
         }
         val lis=pathlis.lis()
+        val param= LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT,LinearLayout.LayoutParams.WRAP_CONTENT).apply{
+            gravity=android.view.Gravity.CENTER_HORIZONTAL
+        }
         for (i in lis.indices){
             var checky= CheckBox(context)
             checky.text=lis[i].name
+            checky.layoutParams=param
             checky.setOnCheckedChangeListener { _, pressed ->
-                //Toast.makeText(context,"pressed",Toast.LENGTH_SHORT).show()
                 if (pressed){
                     combied.add(lis[i])
                 } else {
